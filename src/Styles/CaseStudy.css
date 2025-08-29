@@ -1,0 +1,430 @@
+/* CaseStudy.css */
+.case-studies {
+  padding: 80px 0;
+  background-color: white;
+  overflow: hidden;
+}
+
+.cs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.CSsection-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.CSsection-header h5 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-family: 'Nexa';
+  padding: 1rem;
+  text-align: center;
+  color: black;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.CSsection-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Gilroy';
+  text-align: center;
+  line-height: 1.3;
+  color: #e4281f;
+  margin-bottom: 20px;
+}
+
+.carousel-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.carousel {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 40px;
+  padding: 10px 0;
+  width: 100%;
+  justify-content: center;
+}
+
+.carousel-item {
+  position: relative;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 450px;
+  overflow: hidden;
+}
+
+/* First item always expanded */
+.carousel-item.expanded {
+  flex: 0 0 48%;
+  background: white;
+}
+
+.vt-head{
+  font-family: 'Gilroy';
+  color: #e4281f;
+}
+
+/* Collapsed items with colored backgrounds */
+.carousel-item.collapsed {
+  flex: 0 0 60px;
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: flex 0.4s ease;
+}
+
+/* When hovering over collapsed items - INCREASED WIDTH FOR BETTER TEXT VISIBILITY */
+.carousel-item.collapsed.active {
+  flex: 0 0 32%;
+  background: white !important;
+}
+
+/* REMOVED hover effect - only use active class controlled by JavaScript */
+.carousel-item.collapsed .item-content {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  width: 100%;
+}
+
+.carousel-item.collapsed.active .item-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* FIXED: Vertical title alignment */
+.carousel-item.collapsed .vertical-title {
+  opacity: 1;
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  width: auto;
+  text-align: center;
+  margin: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.carousel-item.collapsed .vertical-title span {
+  font-weight: 700;
+  color: white;
+  font-size: 1.1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  display: inline-block;
+}
+
+.carousel-item.collapsed.active .vertical-title {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.item-number {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  z-index: 1;
+}
+
+.carousel-item.expanded .item-number {
+  color: #edf2f7;
+}
+
+.carousel-item.collapsed .item-number {
+  position: static;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: white;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.carousel-item.collapsed.active .item-number {
+  color: #e4281f;
+}
+
+.item-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.item-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: black;
+  font-family: 'Nexa';
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.item-description {
+  color: #e4281f;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  font-size: 1.2rem;
+  font-family: 'Gilroy';
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.tag {
+  background: #edf2f7;
+  color: #f6782c;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.read-more-btn {
+  align-self: flex-start;
+  background: transparent;
+  color: #e4281f;
+  border: 1px solid #e4281f;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.read-more-btn:hover {
+  background: #f6782c;
+  color: white;
+}
+
+.explore-more-btn {
+  display: block;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #f6782c 0%, #e4281f 100%);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.explore-more-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .carousel {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    justify-content: flex-start;
+  }
+  
+  .carousel-item.expanded {
+    flex: 0 0 60%;
+  }
+  
+  .carousel-item.collapsed {
+    flex: 0 0 70px;
+  }
+  
+  /* Increased width for better text visibility on medium screens */
+  .carousel-item.collapsed.active {
+    flex: 0 0 35%;
+  }
+}
+
+@media (max-width: 992px) {
+  .carousel {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+  
+  .carousel-item {
+    scroll-snap-align: start;
+    flex: 0 0 85%;
+  }
+  
+  .carousel-item.collapsed {
+    background: white !important;
+  }
+  
+  .carousel-item.collapsed .vertical-title {
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .carousel-item.collapsed .item-content {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .carousel-item.collapsed {
+    flex: 0 0 85%;
+    padding: 30px;
+  }
+  
+  .carousel-item.collapsed .item-number {
+    color: #e4281f;
+  }
+}
+
+@media (max-width: 768px) {
+  .CSsection-header h2 {
+    font-size: 2rem;
+  }
+  
+  .CSsection-header h5 {
+    width: auto;
+    display: inline-block;
+  }
+  
+  .item-title {
+    font-size: 1.6rem;
+  }
+  
+  .item-description {
+    font-size: 1rem;
+  }
+  
+  .carousel {
+    gap: 15px;
+  }
+  
+  .carousel-item {
+    height: 380px;
+  }
+  
+  /* FIXED: Mobile behavior - only active class controls expansion */
+  .carousel-item.collapsed {
+    flex: 0 0 70px !important;
+  }
+  
+  .carousel-item.collapsed.active {
+    flex: 0 0 40% !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .case-studies {
+    padding: 60px 0;
+  }
+  
+  .CSsection-header {
+    margin-bottom: 40px;
+  }
+  
+  .CSsection-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .carousel-item {
+    padding: 20px;
+    height: 400px;
+  }
+  
+  .item-number {
+    font-size: 2rem;
+  }
+  
+  .item-title {
+    font-size: 1.4rem;
+  }
+  
+  .item-description {
+    font-size: 0.95rem;
+  }
+  
+  /* FIXED: Mobile behavior */
+  .carousel-item.collapsed {
+    flex: 0 0 70px !important;
+  }
+  
+  .carousel-item.collapsed.active {
+    flex: 0 0 85% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .CSsection-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .carousel-item {
+    height: 420px;
+  }
+  
+  .item-title {
+    font-size: 1.2rem;
+  }
+  
+  .item-description {
+    font-size: 0.9rem;
+  }
+  
+  .explore-more-btn {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+  
+  /* FIXED: Extra small screens */
+  .carousel-item.collapsed {
+    flex: 0 0 70px !important;
+  }
+  
+  .carousel-item.collapsed.active {
+    flex: 0 0 92% !important;
+  }
+}
+
+/* FIXED: JavaScript fallback for touch devices */
+@media (hover: none) {
+  .carousel-item.collapsed {
+    flex: 0 0 70px !important;
+  }
+  
+  .carousel-item.collapsed.active {
+    flex: 0 0 85% !important;
+  }
+  
+  /* For very small screens */
+  @media (max-width: 480px) {
+    .carousel-item.collapsed.active {
+      flex: 0 0 92% !important;
+    }
+  }
+}

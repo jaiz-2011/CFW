@@ -1,0 +1,135 @@
+/* Clients Section */
+
+.clients-section {
+  background-color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.Client-container {
+  max-width: 1200px;
+  height: 250px;
+  margin: 0 auto;
+}
+
+.clients-title {
+  font-size: 2.2rem;
+  font-family: 'Gilroy';
+  font-weight: 700;
+  color: black;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+}
+
+.clients-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #e4281f 0%, #f6782c 100%);
+  border-radius: 2px;
+}
+
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.client-item {
+  background:whitesmoke;
+  border-radius: 12px;
+  border: 1px solid #e53e3e;
+  padding: 25px 40px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 140px;
+  margin: 0 15px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.client-item img{
+    height: 40px;
+    width: auto;
+    aspect-ratio:4.5/1;
+    object-fit: contain;
+}
+
+/* Brand-specific colors */
+.client-item:nth-child(4n+1) {
+  color: #e53e3e; /* Culture Amp - Red */
+}
+
+.client-item:nth-child(4n+2) {
+  color: #3182ce; /* Dropbox - Blue */
+}
+
+.client-item:nth-child(4n+3) {
+  color: #38a169; /* Airtable - Green */
+}
+
+.client-item:nth-child(4n+4) {
+  color: #d53f8c; /* Contentful - Pink */
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation for 3 seconds every 5 seconds */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+  /* 8 items, 4s per item (2s moving + 2s pause) × 2 sets = 32s */
+}
+
+/* Responsive adjustments */
+/* 
+NO RESPONSIVE */
+@media (max-width: 768px) {
+  .clients-title {
+    font-size: 1.8rem;
+  }
+  
+  .client-item {
+    min-width: 200px;
+    padding: 20px 30px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .client-item {
+    min-width: 160px;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    margin: 0 10px;
+  }
+  
+  .clients-title {
+    font-size: 1.5rem;
+  }
+}

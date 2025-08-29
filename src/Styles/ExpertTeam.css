@@ -1,0 +1,510 @@
+.expert-team {
+  padding: 100px 0;
+  background-color: #fff;
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.expert-team.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.et-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.et-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Enhanced Image Container with Texture and Icons */
+.et-image-placeholder {
+  flex: 1;
+  height: 500px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  order: 1;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s ease-out 0.2s;
+  /* Subtle texture pattern */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.6) 0%, transparent 20%);
+}
+
+.expert-team.visible .et-image-placeholder {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.et-image-placeholder img.main-image {
+  max-width: 85%;
+  max-height: 85%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating Icons Container */
+.icons-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Individual Icon Styles */
+.floating-icon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: float 6s ease-in-out infinite;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.expert-team.visible .floating-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.floating-icon:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.floating-icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* Icon Positions with staggered animation */
+.icon-1 {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+  transition-delay: 0.4s;
+}
+
+.icon-2 {
+  top: 30%;
+  right: 15%;
+  animation-delay: 1.5s;
+  transition-delay: 0.5s;
+}
+
+.icon-3 {
+  bottom: 25%;
+  left: 20%;
+  animation-delay: 3s;
+  transition-delay: 0.6s;
+}
+
+.icon-4 {
+  bottom: 15%;
+  right: 25%;
+  animation-delay: 4.5s;
+  transition-delay: 0.7s;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Text on the RIGHT side */
+.et-text {
+  flex: 1;
+  order: 2;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.8s ease-out 0.4s;
+}
+
+.expert-team.visible .et-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.et-text h5 {
+  font-size: 1.1rem;
+  font-size: 30px;
+  font-weight: 600;
+  color:black;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-family: 'Gilroy';
+}
+
+.et-text h2 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #e4281f;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  font-family: 'Gilroy';
+}
+
+.et-text p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color:black;
+  margin-bottom: 35px;
+  font-family: 'Nexa';
+  max-width: 500px;
+  font-weight: 400;
+}
+
+.et-features {
+  margin-bottom: 40px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  font-family: 'Gilroy', sans-serif;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.5s ease-out;
+}
+
+.expert-team.visible .feature-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.feature-item:nth-child(1) { transition-delay: 0.6s; }
+.feature-item:nth-child(2) { transition-delay: 0.7s; }
+.feature-item:nth-child(3) { transition-delay: 0.8s; }
+.feature-item:nth-child(4) { transition-delay: 0.9s; }
+
+.feature-icon {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(90deg, #f6782c 0%, #e4281f 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18px;
+  font-weight: bold;
+  font-size: 18px; /* Slightly increased font size for better visibility */
+  flex-shrink: 0;
+}
+
+/* Adjust the cross symbol to be properly centered */
+.feature-icon::before {
+  content: "✕";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.feature-item span {
+  font-size: 1.1rem;
+  color: #2d3748;
+  font-weight: 600;
+  font-family: 'Nexa', sans-serif;
+}
+
+.et-cta-button {
+  background: linear-gradient(90deg, #f6782c 0%, #e4281f 100%);
+  color: white;
+  border: none;
+  padding: 18px 45px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 35px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Gilroy', sans-serif;
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-out 1s;
+}
+
+.expert-team.visible .et-cta-button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.et-cta-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(244, 67, 54, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .et-content {
+    gap: 50px;
+  }
+  
+  .et-text h2 {
+    font-size: 2.8rem;
+  }
+  
+  .et-image-placeholder {
+    height: 450px;
+  }
+  
+  .floating-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .floating-icon img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .et-content {
+    gap: 40px;
+  }
+  
+  .et-text h2 {
+    font-size: 2.5rem;
+  }
+  
+  .et-text p {
+    font-size: 1.1rem;
+  }
+  
+  .et-image-placeholder {
+    height: 400px;
+  }
+}
+
+@media (max-width: 992px) {
+  .et-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .et-image-placeholder {
+    order: 1;
+    width: 100%;
+    height: 350px;
+    transform: translateY(50px);
+  }
+  
+  .expert-team.visible .et-image-placeholder {
+    transform: translateY(0);
+  }
+  
+  .et-text {
+    order: 2;
+    transform: translateY(50px);
+  }
+  
+  .expert-team.visible .et-text {
+    transform: translateY(0);
+  }
+  
+  .et-text p {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .et-features {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .floating-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .floating-icon img {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .expert-team {
+    padding: 80px 0;
+  }
+  
+  .et-text h2 {
+    font-size: 2.3rem;
+  }
+  
+  .et-text p {
+    font-size: 1.05rem;
+  }
+  
+  .et-image-placeholder {
+    height: 300px;
+  }
+  
+  .et-cta-button {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+  }
+  
+  .floating-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .floating-icon img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .et-text h2 {
+    font-size: 2rem;
+  }
+  
+  .et-text h5 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  
+  .feature-item {
+    justify-content: center;
+  }
+  
+  .et-image-placeholder {
+    height: 250px;
+  }
+  
+  .floating-icon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .floating-icon img {
+    width: 25px;
+    height: 25px;
+  }
+  
+  .icon-1 {
+    top: 15%;
+    left: 10%;
+  }
+  
+  .icon-2 {
+    top: 25%;
+    right: 10%;
+  }
+  
+  .icon-3 {
+    bottom: 20%;
+    left: 15%;
+  }
+  
+  .icon-4 {
+    bottom: 10%;
+    right: 20%;
+  }
+}
+
+@media (max-width: 480px) {
+  .expert-team {
+    padding: 60px 0;
+  }
+  
+  .et-container {
+    padding: 0 15px;
+  }
+  
+  .et-text h2 {
+    font-size: 1.9rem;
+  }
+  
+  .et-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  .feature-item span {
+    font-size: 1rem;
+  }
+  
+  .et-image-placeholder {
+    height: 220px;
+  }
+  
+  .et-cta-button {
+    padding: 14px 35px;
+    font-size: 1rem;
+  }
+  
+  .floating-icon {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .floating-icon img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .et-text h2 {
+    font-size: 1.7rem;
+  }
+  
+  .et-text h5 {
+    font-size: 0.95rem;
+  }
+  
+  .et-image-placeholder {
+    height: 200px;
+  }
+  
+  .floating-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .floating-icon img {
+    width: 18px;
+    height: 18px;
+  }
+}

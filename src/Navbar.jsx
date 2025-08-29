@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import logo from './assets/Logo.png';
-import './Styles/Navbar.css';
+import logo from './assets/Logo.png'
+import './Styles/Navbar.css'
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,24 +15,18 @@ const Navbar = () => {
     setIsMobileServicesOpen(!isMobileServicesOpen);
   };
 
-  const closeAllMenus = () => {
-    setIsMenuOpen(false);
-    setIsMobileServicesOpen(false);
-    setIsServicesHovered(false);
-  };
-
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-logo" onClick={closeAllMenus}>
+        <a href="/" className="navbar-logo">
           <div className="logo-img">
             <img src={logo} alt="Logo" />
           </div>
-        </Link>
+        </a>
 
         {/* Desktop Menu */}
         <div className="navbar-links">
-          <Link to="/" onClick={closeAllMenus}>HOME</Link>
+          <a href="/">HOME</a>
           
           {/* Services with Dropdown */}
           <div 
@@ -41,17 +34,17 @@ const Navbar = () => {
             onMouseEnter={() => setIsServicesHovered(true)}
             onMouseLeave={() => setIsServicesHovered(false)}
           >
-            <span className="services-link">SERVICES</span>
+            <a href="#services" className="services-link">SERVICES</a>
             <div className={`services-dropdown ${isServicesHovered ? 'visible' : ''}`}>
-              <Link to="/content-strategy" onClick={closeAllMenus}>Content Strategy</Link>
-              <Link to="/short-long-form" onClick={closeAllMenus}>Short & Long Form Content</Link>
-              <Link to="/performance-marketing" onClick={closeAllMenus}>Performance Marketing</Link>
-              <Link to="/community-orm" onClick={closeAllMenus}>Community & ORM</Link>
+              <a href="#content-strategy">Content Strategy</a>
+              <a href="#short-long-form">Short & Long Form Content</a>
+              <a href="#performance-marketing">Performance Marketing</a>
+              <a href="#community-orm">Community & ORM</a>
             </div>
           </div>
           
-          <Link to="/our-work" onClick={closeAllMenus}>OUR WORK</Link>
-          <Link to="/contact" onClick={closeAllMenus}>CONTACT US</Link>
+          <a href="#work">OUR WORK</a>
+          <a href="#contact">CONTACT US</a>
         </div>
 
         {/* Mobile Hamburger Menu */}
@@ -64,26 +57,30 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div className={`mobile-menu ${isMenuOpen ? 'active' : ''}`}>
           <div className="mobile-menu-content">
-            <Link to="/" onClick={closeAllMenus}>HOME</Link>
+            <a href="/" onClick={() => setIsMenuOpen(false)}>HOME</a>
             
             {/* Mobile Services with Dropdown */}
             <div className="mobile-services-item">
-              <span 
+              <a 
+                href="#services" 
                 className="mobile-services-link"
-                onClick={toggleMobileServices}
+                onClick={(e) => {
+                  e.preventDefault();
+                  toggleMobileServices();
+                }}
               >
                 SERVICES
-              </span>
+              </a>
               <div className={`mobile-services-dropdown ${isMobileServicesOpen ? 'visible' : ''}`}>
-                <Link to="/content-strategy" onClick={closeAllMenus}>Content Strategy</Link>
-                <Link to="/short-long-form" onClick={closeAllMenus}>Short & Long Form Content</Link>
-                <Link to="/performance-marketing" onClick={closeAllMenus}>Performance Marketing</Link>
-                <Link to="/community-orm" onClick={closeAllMenus}>Community & ORM</Link>
+                <a href="#content-strategy" onClick={() => setIsMenuOpen(false)}>Content Strategy</a>
+                <a href="#short-long-form" onClick={() => setIsMenuOpen(false)}>Short & Long Form Content</a>
+                <a href="#performance-marketing" onClick={() => setIsMenuOpen(false)}>Performance Marketing</a>
+                <a href="#community-orm" onClick={() => setIsMenuOpen(false)}>Community & ORM</a>
               </div>
             </div>
             
-            <Link to="/our-work" onClick={closeAllMenus}>OUR WORK</Link>
-            <Link to="/contact" onClick={closeAllMenus}>CONTACT US</Link>
+            <a href="#work" onClick={() => setIsMenuOpen(false)}>OUR WORK</a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)}>CONTACT US</a>
           </div>
         </div>
       </div>

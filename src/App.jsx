@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import HeroSection from './HeroSection'
-import WhyUs from './WhyUS'
+import WhyUs from './WhyUs'
 import Clients from './Clients'
 import AboutCompany from './AboutCompany'
 import CaseStudy from './CaseStudy'
